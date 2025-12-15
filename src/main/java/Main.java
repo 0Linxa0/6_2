@@ -14,9 +14,11 @@ Poniższe zadania będą się sprowadzały do modyfikacji bazowego kodu. Proces 
 
 import java.io.IOException;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 class WrongStudentName extends Exception { }
 class WrongStudentAge extends Exception { }
+class WrongStudentDate extends Exception { }
 
 class Main {
     public static Scanner scan = new Scanner(System.in);
@@ -37,6 +39,9 @@ class Main {
                 System.out.println("Błędne imię studenta!");
             } catch(WrongStudentAge e) {
                 System.out.println("Błędny wiek studenta!");
+            }
+            catch(WrongStudentDate e) {
+                System.out.println("Błędna data!");
             }
         }
     }
@@ -67,12 +72,20 @@ class Main {
             throw new WrongStudentAge();
         return ageInt;
     }
-    
-    public static void exercise1() throws IOException, WrongStudentName, WrongStudentAge {
-        var name = ReadName();
-        var age = ReadAge();
+    public static String ReadDate() throws WrongStudentDate {
+      
         System.out.println("Podaj datę urodzenia DD-MM-YYYY");
         var date = scan.nextLine();
+         String spraw = "^([0-2][0-9]|3[01])-(0[1-9]|1[0-2])-(\\d{4})$";
+        if (!Pattern.matches(spraw, date))
+            throw new WrongStudentDate();
+
+        return date;
+    }
+    public static void exercise1() throws IOException, WrongStudentName, WrongStudentAge, WrongStudentDate {
+        var name = ReadName();
+        var age = ReadAge();
+        var date = ReadDate();
         (new Service()).addStudent(new Student(name, age, date));
     }
 
